@@ -6,20 +6,22 @@
 <title>OpenPEM | Open-source Personal Exposure Monitor</title>
 <meta name="description" content="OpenPEM is a pocket-sized, open-source air quality monitor for personal exposure. It measures PM, CO2, VOC, NOx and HCHO with Sensirion sensors, shows readings on an e-paper display, logs geo-tagged data and has a companion phone app.">
 <meta property="og:title" content="OpenPEM: Open-source Personal Exposure Monitor">
-<meta property="og:description" content="Know the air you actually breathe. Pocket-sized e-paper air quality monitor with Sensirion SEN6x / SPS30 / SCD30 sensors, GPS-tagged logging and phone app.">
+<meta property="og:description" content="Know the air you actually breathe. Pocket-sized e-paper air quality monitor with Sensirion SEN6x / SPS30 / SCD30 sensors, GPS-tagged logging and a phone app.">
 <meta property="og:image" content="https://openpem.com/assets/img/og.jpg">
 <meta property="og:url" content="https://openpem.com/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1b17">
+<link rel="canonical" href="https://openpem.com/">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"DSEG7";src:url("assets/fonts/DSEG7Classic-Bold.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"DSEG7";src:url("assets/fonts/DSEG7Classic-Regular.woff2") format("woff2");font-display:swap}
 :root{
   --ink:#0f1513; --ink2:#3b4642; --muted:#6b7672; --line:#e3e6e3; --bg:#f6f6f3; --card:#ffffff;
   --accent:#0f7b5f; --accent2:#13a37d; --accent-soft:#e3f3ec; --dark:#0d1b17;
-  --paper:#dfdfd7; --einkred:#c42824; --einkyel:#ecba14;
+  --epd:#1e1e20; --paper:#d9d9d1; --einkred:#b22228; --einkyel:#d9a406;
   --r:18px; --maxw:1180px;
 }
 *{box-sizing:border-box}
@@ -30,7 +32,7 @@ a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 section{padding:96px 0}
-.eyebrow{font:600 .78rem/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.eyebrow{font:600 .78rem/1.3 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
 h1,h2,h3{letter-spacing:-.02em;line-height:1.12;margin:0}
 h2{font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:800;max-width:780px}
 .lead{font-size:1.12rem;color:var(--ink2);max-width:720px;margin:18px 0 0}
@@ -39,34 +41,32 @@ h2{font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:800;max-width:780px}
 .btn-primary:hover{background:#0b6a51;transform:translateY(-1px)}
 .btn-ghost{border-color:#cfd5d1;color:var(--ink);background:#fff}
 .btn-ghost:hover{border-color:var(--ink)}
-.btn-light{background:#fff;color:var(--dark)}
 
 /* NAV */
-header.nav{position:sticky;top:0;z-index:50;background:rgba(246,246,243,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(0,0,0,.06)}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(246,246,243,.85);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(0,0,0,.06)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.22rem;color:var(--ink);letter-spacing:-.02em}
 .logo:hover{text-decoration:none}
 .logo b{color:var(--accent)}
-.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
 .nav ul a{color:var(--ink2);font-weight:500;font-size:.94rem}
 .nav ul a:hover{color:var(--ink);text-decoration:none}
 .nav .btn{padding:10px 18px;font-size:.9rem}
 .menu-btn{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--ink)}
 
 /* HERO */
-.hero{padding:56px 0 40px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:28px;align-items:center}
-.hero h1{font-size:clamp(2.5rem,5.6vw,4.4rem);font-weight:800;letter-spacing:-.035em}
+.hero{padding:44px 0 40px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem);font-weight:800;letter-spacing:-.035em}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.hero .lead{font-size:1.2rem}
+.hero .lead{font-size:1.16rem}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .tag{font:500 .8rem/1 "JetBrains Mono",monospace;padding:8px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
-.hero-img{position:relative}
-.hero-img::before{content:"";position:absolute;inset:8% 4% 4% 10%;background:radial-gradient(closest-side,rgba(19,163,125,.22),transparent 72%);filter:blur(10px);z-index:0}
-.hero-img img{position:relative;z-index:1;width:108%;height:auto;max-width:none;margin-left:-2%}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:48px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.stat{padding:22px 22px;border-right:1px solid var(--line)}
+.hero-img{border-radius:26px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(13,27,23,.45);border:1px solid rgba(0,0,0,.05)}
+.hero-img img{width:100%}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);margin-top:48px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stat{padding:22px;border-right:1px solid var(--line)}
 .stat:last-child{border-right:0}
 .stat .n{font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
 .stat .l{color:var(--muted);font-size:.86rem}
@@ -75,19 +75,31 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(246,246,243,.82);bac
 .grid{display:grid;gap:18px}
 .g3{grid-template-columns:repeat(3,1fr)}
 .g4{grid-template-columns:repeat(4,1fr)}
-.g2{grid-template-columns:repeat(2,1fr)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
 .card h3{font-size:1.12rem;font-weight:700;margin:16px 0 8px}
 .card p{margin:0;color:var(--ink2);font-size:.96rem}
 .ico{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
 .ico svg{width:22px;height:22px}
 .feat-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:44px}
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.shot{border-radius:var(--r);border:1px solid var(--line);overflow:hidden;position:relative;background:#ddd}
+.shot img{width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:16px;bottom:14px;font:600 .76rem "JetBrains Mono",monospace;background:rgba(255,255,255,.88);padding:7px 10px;border-radius:8px;color:var(--ink2)}
 
-/* SHOWCASE */
-.showcase{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:18px}
-.shot{background:linear-gradient(180deg,#eef0ec,#e4e7e2);border-radius:var(--r);border:1px solid var(--line);overflow:hidden;position:relative}
-.shot img{width:100%}
-.shot .cap{position:absolute;left:18px;bottom:16px;font:600 .78rem "JetBrains Mono",monospace;background:rgba(255,255,255,.85);padding:7px 10px;border-radius:8px;color:var(--ink2)}
+/* FIELD GALLERY */
+.field{background:#0b1210;color:#e8eee9}
+.field h2{color:#fff}
+.field .eyebrow{color:#5fd4ae}
+.field .lead{color:#b6c3bd}
+.gal{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:300px 300px;gap:14px;margin-top:44px}
+.gal figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:#1a2421}
+.gal figure:first-child{grid-row:1/3}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gal figure:hover img{transform:scale(1.035)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.72));font-size:.86rem;color:#eef3f0}
+.gal figcaption b{display:block;font-size:.95rem;color:#fff}
+.gal .pm{display:inline-block;font:700 .72rem "JetBrains Mono",monospace;padding:3px 7px;border-radius:6px;margin-bottom:6px}
+.pm.hi{background:#b22228;color:#fff}.pm.md{background:#d9a406;color:#111}.pm.lo{background:#2a9d3a;color:#fff}
 
 /* APPLICATIONS */
 .apps{background:var(--dark);color:#e8eee9}
@@ -109,29 +121,28 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(246,246,243,.82);bac
 
 /* VARIANTS / CONFIGURATOR */
 .cfg{display:grid;grid-template-columns:1.08fr 1fr;gap:34px;margin-top:44px;align-items:start}
-.stage{position:sticky;top:90px;background:radial-gradient(120% 90% at 50% 30%,#ffffff 0%,#eceee9 70%);border:1px solid var(--line);border-radius:24px;padding:24px 18px 20px}
+.stage{position:sticky;top:90px;background:radial-gradient(120% 90% at 50% 30%,#ffffff 0%,#e9ebe6 75%);border:1px solid var(--line);border-radius:24px;padding:24px 18px 20px}
 .device{position:relative;width:100%;aspect-ratio:4/3}
 .device img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
-.screen{position:absolute;left:56.21%;top:25.58%;width:29.06%;height:38.73%;container-type:inline-size;background:var(--paper);color:#1c1c1e;display:flex;flex-direction:column;overflow:hidden;font-family:Inter,Arial,sans-serif;font-weight:700;transition:filter .3s}
-.screen.refresh{animation:flash .5s steps(2)}
+.screen{position:absolute;left:56.21%;top:25.58%;width:29.06%;height:38.73%;container-type:inline-size;background:var(--paper);color:var(--epd);display:flex;flex-direction:column;overflow:hidden;font-family:Arial,"Liberation Sans",Helvetica,sans-serif;box-shadow:inset 0 0 1.5cqw rgba(0,0,0,.18)}
+.screen.refresh{animation:flash .55s steps(2)}
 @keyframes flash{0%{filter:invert(1)}50%{filter:invert(0)}100%{filter:none}}
-.scr-h{display:flex;justify-content:space-between;align-items:center;font-size:6.6cqw;padding:1.8cqw 3cqw;border-bottom:1cqw solid #1c1c1e;line-height:1}
-.scr-b{flex:1;display:grid;grid-template-columns:1fr 1fr}
-.cell{border-right:.9cqw solid #1c1c1e;border-bottom:.9cqw solid #1c1c1e;display:flex;flex-direction:column;padding:1.6cqw 2.6cqw;min-height:0}
-.cell:nth-child(2n){border-right:0}
-.cell.full{grid-column:1/-1;border-right:0}
-.cell .lb{display:flex;justify-content:space-between;font-size:5.6cqw;line-height:1}
-.cell .v{flex:1;display:flex;align-items:flex-end;justify-content:center;font-family:DSEG7,monospace;font-weight:700;font-size:15cqw;line-height:1;padding-bottom:1cqw}
-.dense .cell .v{font-size:10.5cqw}
-.dense .cell .lb{font-size:4.8cqw}
-.cell.full .v{font-size:21cqw}
-.scr-f{font-size:5.2cqw;padding:2cqw 3cqw;line-height:1;white-space:nowrap;overflow:hidden}
-.screen.color{background:#ecebe4}
-.screen.color .scr-h{background:#1c1c1e;color:#f2f2ec}
-.screen.color .v.red{color:var(--einkred)}
-.screen.color .cell.yel{background:var(--einkyel)}
-.aqi{display:flex;gap:1.2cqw;align-items:center}
-.aqi i{display:block;height:3.6cqw;flex:1;border:.5cqw solid #1c1c1e}
+.s-h{display:flex;justify-content:space-between;background:var(--epd);color:#efefe8;font-weight:700;font-size:6cqw;line-height:1;padding:1.5cqw 2cqw 1.3cqw}
+.s-big{flex:1 1 0;display:flex;justify-content:space-between;align-items:center;padding:0 2cqw;border-bottom:.8cqw solid var(--epd);min-height:0}
+.s-big .lb b{display:block;font-size:8.6cqw;line-height:1}
+.s-big .lb small{font-size:5.4cqw}
+.s-big .v{font-family:DSEG7,monospace;font-size:19cqw;line-height:1}
+.s-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:.8cqw solid var(--epd)}
+.s-row>div{display:flex;justify-content:space-between;align-items:flex-end;padding:1cqw 2cqw;min-height:0}
+.s-row>div:first-child{border-right:.8cqw solid var(--epd)}
+.s-row .lb{font-weight:700;font-size:5.6cqw;align-self:flex-start;padding-top:.8cqw}
+.s-row .v{font-family:DSEG7,monospace;font-size:13cqw;line-height:1.05}
+.s-row .u{font-size:4.6cqw;margin-left:.6cqw}
+.s-f{display:flex;justify-content:space-between;font-size:6cqw;padding:2cqw 2cqw .6cqw;line-height:1}
+.s-dots{text-align:center;font-size:4cqw;letter-spacing:1.4cqw;padding-bottom:1.2cqw;line-height:1}
+.screen.color{background:#e1e0d8}
+.screen.color .red{color:var(--einkred)}
+.screen.color .yel{color:var(--einkyel)}
 .stage-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;padding:0 6px;flex-wrap:wrap}
 .stage-meta .nm{font-weight:800;font-size:1.15rem}
 .stage-meta .st{font:600 .74rem "JetBrains Mono",monospace;padding:6px 10px;border-radius:999px}
@@ -139,6 +150,7 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(246,246,243,.82);bac
 .st.req{background:#fff3d6;color:#8a5a00}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding:0 6px}
 .chip{font-size:.8rem;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.stage-note{font-size:.78rem;color:var(--muted);padding:8px 6px 0;display:none}
 .opts h4{margin:0 0 10px;font-size:.8rem;font-family:"JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .opt-group{margin-bottom:26px}
 .sensor-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -158,7 +170,7 @@ table.matrix{width:100%;border-collapse:collapse;font-size:.92rem;min-width:820p
 .matrix th{font:600 .74rem "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#fafaf8}
 .matrix td:first-child,.matrix th:first-child{text-align:left}
 .matrix tr:last-child td{border-bottom:0}
-.matrix tr{cursor:pointer}
+.matrix tbody tr{cursor:pointer}
 .matrix tbody tr:hover{background:#f7faf8}
 .matrix tr.on{background:var(--accent-soft)}
 .yes{color:var(--accent);font-weight:800}
@@ -167,13 +179,19 @@ table.matrix{width:100%;border-collapse:collapse;font-size:.92rem;min-width:820p
 
 /* DISPLAYS */
 .disp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
-.disp .card{padding:0;overflow:hidden}
-.disp .card .txt{padding:26px 28px 30px}
-.disp .shot{border:0;border-radius:0}
+.disp .card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.disp .pics{display:grid;grid-template-columns:1.4fr 1fr;gap:0;height:340px}
+.disp .pics img{width:100%;height:100%;object-fit:cover}
+.disp .txt{padding:26px 28px 30px}
 .disp ul{margin:12px 0 0;padding-left:18px;color:var(--ink2);font-size:.94rem}
 .boards{margin-top:18px}
 .boards .card h3{margin-top:0}
 .pill{display:inline-block;font:600 .7rem "JetBrains Mono",monospace;padding:4px 8px;border-radius:6px;background:#eef1ee;color:var(--ink2);margin-bottom:10px}
+.encl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.encl figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.encl img{width:100%;height:260px;object-fit:cover}
+.encl figcaption{padding:14px 18px;font-size:.92rem;color:var(--ink2)}
+.encl figcaption b{color:var(--ink);display:block}
 
 /* APP */
 .appsec{background:linear-gradient(180deg,#eaf4ef,#f6f6f3)}
@@ -212,7 +230,7 @@ table.specs{width:100%;border-collapse:collapse;background:#fff;border:1px solid
 .specs tr:last-child td{border-bottom:0}
 .specs td:first-child{color:var(--muted);width:36%;font-weight:500}
 .proto{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);margin-top:26px;background:#fff}
-.proto img{width:100%;max-height:420px;object-fit:cover}
+.proto img{width:100%;max-height:440px;object-fit:cover}
 .proto p{margin:0;padding:12px 16px;font-size:.84rem;color:var(--muted)}
 
 /* BUY */
@@ -250,8 +268,9 @@ footer .logo{color:#fff}
 
 @media (max-width:1000px){
   .hero-grid,.cfg,.app-wrap,.spec,.buy-grid,.mapband,.showcase{grid-template-columns:1fr}
-  .hero-img img{width:100%;margin:0}
-  .g3,.app-grid,.g4{grid-template-columns:1fr 1fr}
+  .g3,.app-grid,.g4,.encl{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:360px 260px 260px}
+  .gal figure:first-child{grid-row:auto;grid-column:1/3}
   .stats{grid-template-columns:repeat(3,1fr)}
   .stat:nth-child(3){border-right:0}
   .stat:nth-child(n+4){border-top:1px solid var(--line)}
@@ -263,7 +282,10 @@ footer .logo{color:#fff}
 }
 @media (max-width:640px){
   section{padding:70px 0}
-  .g3,.app-grid,.g4,.g2,.disp,.sensor-list,.form .row{grid-template-columns:1fr}
+  .g3,.app-grid,.g4,.disp,.sensor-list,.form .row,.encl{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:380px}
+  .gal figure:first-child{grid-column:auto}
+  .disp .pics{height:260px}
   .stats{grid-template-columns:1fr 1fr}
   .stat{border-right:0!important;border-top:1px solid var(--line)}
   .phone{width:280px}
@@ -281,6 +303,7 @@ footer .logo{color:#fff}
     </a>
     <ul id="menu">
       <li><a href="#features">Features</a></li>
+      <li><a href="#field">In the field</a></li>
       <li><a href="#applications">Applications</a></li>
       <li><a href="#variants">Variants</a></li>
       <li><a href="#displays">Displays</a></li>
@@ -303,13 +326,13 @@ footer .logo{color:#fff}
         <p class="lead">OpenPEM is a pocket-sized air quality monitor that goes where you go. It measures particulate matter, CO₂, VOC, NOx and formaldehyde with Sensirion sensors and shows the readings on an always-on e-paper display. Every reading is logged with time and location to an SD card and your phone.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#buy">Configure &amp; inquire →</a>
-          <a class="btn btn-ghost" href="#variants">Compare sensor variants</a>
+          <a class="btn btn-ghost" href="#field">See it in the field</a>
         </div>
         <div class="tags">
           <span class="tag">PM1 · PM2.5 · PM4 · PM10</span><span class="tag">CO₂</span><span class="tag">VOC · NOx</span><span class="tag">HCHO</span><span class="tag">T · RH</span><span class="tag">GPS</span>
         </div>
       </div>
-      <div class="hero-img"><img src="assets/img/hero_white_bw.webp" alt="Render of the OpenPEM monitor in white with a black-and-white e-paper display showing PM2.5, CO2, temperature and humidity" ></div>
+      <div class="hero-img"><img src="assets/img/render-pair.webp" alt="Render of two OpenPEM monitors, one white with a black-and-white e-paper display and one black with a 4-colour e-paper display" width="2000" height="1250"></div>
     </div>
     <div class="stats">
       <div class="stat"><div class="n">Up to 9</div><div class="l">air quality parameters</div></div>
@@ -333,7 +356,7 @@ footer .logo{color:#fff}
     </div>
     <div class="grid g4">
       <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="7" r="2"/><circle cx="14" cy="5" r="1.4"/><circle cx="18" cy="11" r="2.4"/><circle cx="9" cy="15" r="1.6"/><circle cx="15" cy="18" r="1.2"/></svg></div><h3>Multi-pollutant sensing</h3><p>Sensirion SEN6x modules measure PM1–PM10, CO₂, VOC, NOx, HCHO, temperature and humidity. SPS30 and SCD30 builds are also available.</p></div>
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5M8 16h8"/></svg></div><h3>Always-on e-paper</h3><p>The 1.54″ display is readable in direct sunlight and holds its image without power. Choose black-and-white or 4-colour for colour-coded alerts.</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5M8 16h8"/></svg></div><h3>Always-on e-paper</h3><p>The 1.54″ display is readable in direct sunlight and holds its image without power. Choose black-and-white or 4-colour for colour-coded readings.</p></div>
       <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Geo-tagged exposure</h3><p>Every reading carries latitude and longitude, from your phone's GPS over Bluetooth or from an onboard Quectel L89 GPS module.</p></div>
       <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 6h4M10 10h4"/></svg></div><h3>Local data logging</h3><p>Time-stamped CSV logging to microSD at up to 1 Hz. Your data stays on the device and you don't need a cloud account.</p></div>
       <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Accurate timekeeping</h3><p>A temperature-compensated DS3231 clock stays accurate even while the device charges. It can also sync from your phone or from NTP over WiFi.</p></div>
@@ -342,8 +365,24 @@ footer .logo{color:#fff}
       <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></div><h3>Open hardware &amp; firmware</h3><p>Firmware, 3D-printable enclosures and apps are documented openly. You can modify them for research and personal use and share back your use cases.</p></div>
     </div>
     <div class="showcase">
-      <div class="shot reveal"><img src="assets/img/detail_ports.webp" alt="OpenPEM lying flat, showing the USB-C port, buttons and fan grille" loading="lazy"><span class="cap">USB-C · PWR / BOOT buttons · sensor inlet</span></div>
-      <div class="shot reveal"><img src="assets/img/hero_white_color.webp" alt="OpenPEM with a 4-colour e-paper display showing a red PM2.5 value and a yellow VOC cell" loading="lazy"><span class="cap">4-colour e-paper · AQI alerts</span></div>
+      <div class="shot reveal"><img src="assets/img/render-white.webp" alt="White OpenPEM with black-and-white e-paper showing PM2.5, CO2, temperature, humidity, VOC and NOx" loading="lazy" width="1800" height="1200"><span class="cap">B/W e-paper · fan inlet · BOOT buttons</span></div>
+      <div class="shot reveal"><img src="assets/img/render-side.webp" alt="Close-up of the side of OpenPEM showing the two orange push buttons" loading="lazy" width="1600" height="1100"><span class="cap">Tactile PWR &amp; BOOT side buttons</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FIELD -->
+<section id="field" class="field">
+  <div class="wrap">
+    <p class="eyebrow reveal">In the field</p>
+    <h2 class="reveal">Real units. Real air. Real numbers.</h2>
+    <p class="lead reveal">These are working OpenPEM prototypes, photographed where they were measuring: busy roads at night, campus walkways and monuments, from a clean lawn to a smoky Delhi winter.</p>
+    <div class="gal">
+      <figure class="reveal"><img src="assets/img/field-delhi-night.webp" alt="White OpenPEM held next to an auto-rickshaw on a hazy Delhi road at night, showing PM2.5 of 257 micrograms per cubic metre in red on a 4-colour display" loading="lazy" width="1050" height="1400"><figcaption><span class="pm hi">PM2.5 257 µg/m³</span><b>Delhi roadside, 11 pm, December</b>4-colour e-paper: PM1, PM2.5, PM4, PM10, T and RH</figcaption></figure>
+      <figure class="reveal"><img src="assets/img/field-campus.webp" alt="White OpenPEM held outdoors on a paved walkway showing PM2.5 346, CO2 748, temperature 27 and humidity 62" loading="lazy" width="787" height="1400"><figcaption><span class="pm hi">PM2.5 346 µg/m³</span><b>Outdoors in Delhi, November morning</b>SEN66 build with VOC and NOx index</figcaption></figure>
+      <figure class="reveal"><img src="assets/img/field-qutub.webp" alt="Black OpenPEM held in front of the Qutub Minar showing PM2.5 16 and CO2 803" loading="lazy" width="960" height="1280"><figcaption><span class="pm lo">PM2.5 16 µg/m³</span><b>Qutub Minar, Delhi, June</b>Black enclosure, 1-second mode</figcaption></figure>
+      <figure class="reveal"><img src="assets/img/desk-clear-colour.webp" alt="Translucent compact OpenPEM on a desk with a 4-colour display showing PM2.5 109 and CO2 552" loading="lazy" width="1050" height="1400"><figcaption><span class="pm md">PM2.5 109 µg/m³</span><b>Translucent compact build</b>4-colour UI with PM, CO₂, T, RH, VOC and NOx</figcaption></figure>
+      <figure class="reveal"><img src="assets/img/field-lawn.webp" alt="White OpenPEM held over a lawn showing PM2.5 of 2 and CO2 of 1033 ppm" loading="lazy" width="960" height="1280"><figcaption><span class="pm lo">PM2.5 2 µg/m³</span><b>On the lawn, February evening</b>PM + CO₂ build with orange side buttons</figcaption></figure>
     </div>
   </div>
 </section>
@@ -365,7 +404,7 @@ footer .logo{color:#fff}
       <div class="app-card reveal"><div class="k">08 · EDUCATION</div><h3>Schools &amp; citizen science</h3><p>Hands-on air quality learning with open firmware and printable parts that students can build, modify and extend.</p></div>
     </div>
     <div class="mapband reveal">
-      <figure style="margin:0"><img src="assets/img/exposure-map.webp" alt="Map of a walk around the IIT Delhi campus coloured by PM2.5 concentration, from green to dark red" loading="lazy"><figcaption><small>Real OpenPEM walk around IIT Delhi, coloured by PM2.5. Map data © OpenStreetMap contributors.</small></figcaption></figure>
+      <figure style="margin:0"><img src="assets/img/exposure-map.webp" alt="Map of a walk around the IIT Delhi campus coloured by PM2.5 concentration, from green to dark red" loading="lazy" width="1250" height="779"><figcaption><small>Real OpenPEM walk around IIT Delhi, coloured by PM2.5. Map data © OpenStreetMap contributors.</small></figcaption></figure>
       <div>
         <p class="eyebrow">Exposure mapping</p>
         <h3 style="font-size:1.7rem;color:#fff;font-weight:800">See where exposure happens, not just how much.</h3>
@@ -381,18 +420,19 @@ footer .logo{color:#fff}
 <section id="variants">
   <div class="wrap">
     <p class="eyebrow reveal">Sensor variants</p>
-    <h2 class="reveal">One enclosure, eight sensing options.</h2>
+    <h2 class="reveal">One enclosure, nine sensing options.</h2>
     <p class="lead reveal">OpenPEM is built around Sensirion's modular sensor families. Pick only the parameters you need, from PM only to the full SEN69C with CO₂ and formaldehyde. Select an option to see it on the device.</p>
 
     <div class="cfg">
       <div class="stage reveal" aria-live="polite">
         <div class="device">
-          <img id="dev-white" src="assets/img/front_white_blank.webp" alt="Front view of OpenPEM, white enclosure">
-          <img id="dev-graphite" src="assets/img/front_graphite_blank.webp" alt="Front view of OpenPEM, graphite enclosure" style="opacity:0">
+          <img id="dev-white" src="assets/img/front-white.webp" alt="Front view of OpenPEM, white enclosure" width="1200" height="900">
+          <img id="dev-black" src="assets/img/front-black.webp" alt="Front view of OpenPEM, black enclosure" width="1200" height="900" style="opacity:0">
           <div class="screen" id="screen"></div>
         </div>
         <div class="stage-meta"><span class="nm" id="v-name">PEM Pro · SEN66</span><span class="st ok" id="v-status">Built &amp; tested</span></div>
         <div class="chips" id="v-chips"></div>
+        <p class="stage-note" id="v-note">The preview shows the white shell. See the translucent build in the <a href="#field">field photos</a>.</p>
       </div>
 
       <div class="opts reveal">
@@ -410,8 +450,9 @@ footer .logo{color:#fff}
         <div class="opt-group">
           <h4>3 · Enclosure</h4>
           <div class="seg" id="seg-body">
-            <button data-v="white" class="on"><i class="sw" style="background:#eceae4"></i>Arctic white</button>
-            <button data-v="graphite"><i class="sw" style="background:#2b2f31"></i>Graphite</button>
+            <button data-v="white" class="on"><i class="sw" style="background:#eceae4"></i>White</button>
+            <button data-v="black"><i class="sw" style="background:#1d1f20"></i>Black</button>
+            <button data-v="clear"><i class="sw" style="background:linear-gradient(135deg,#f4f6f6,#c9d1d1)"></i>Translucent</button>
           </div>
         </div>
         <div class="opt-group">
@@ -446,24 +487,29 @@ footer .logo{color:#fff}
 <!-- DISPLAYS -->
 <section id="displays" style="padding-top:20px">
   <div class="wrap">
-    <p class="eyebrow reveal">Display versions</p>
+    <p class="eyebrow reveal">Display &amp; enclosure versions</p>
     <h2 class="reveal">Black-and-white for clarity, colour for alerts.</h2>
     <div class="disp">
       <div class="card reveal">
-        <div class="shot"><img src="assets/img/hero_white_bw.webp" alt="White OpenPEM with black-and-white e-paper" loading="lazy"></div>
+        <div class="pics"><img src="assets/img/render-white.webp" alt="White OpenPEM with black-and-white e-paper" loading="lazy" width="1800" height="1200"><img src="assets/img/field-qutub.webp" alt="Black OpenPEM with black-and-white e-paper at Qutub Minar" loading="lazy" width="960" height="1280"></div>
         <div class="txt"><span class="pill">STANDARD</span><h3 style="margin:0">Black &amp; white e-paper</h3>
           <ul><li>1.54″, 200 × 200 px, high contrast</li><li>Fastest refresh and lowest power</li><li>Large seven-segment readings, legible at arm's length</li><li>Ideal for long personal-exposure campaigns</li></ul></div>
       </div>
       <div class="card reveal">
-        <div class="shot"><img src="assets/img/hero_graphite_color.webp" alt="Graphite OpenPEM with 4-colour e-paper showing red and yellow alerts" loading="lazy"></div>
+        <div class="pics"><img src="assets/img/render-black.webp" alt="Black OpenPEM with 4-colour e-paper showing red PM2.5 and yellow PM10 readings" loading="lazy" width="1800" height="1200"><img src="assets/img/desk-clear-colour.webp" alt="Translucent OpenPEM with 4-colour e-paper on a desk" loading="lazy" width="1050" height="1400"></div>
         <div class="txt"><span class="pill">COLOUR</span><h3 style="margin:0">4-colour e-paper</h3>
-          <ul><li>Black, white, red and yellow pigments</li><li>Colour-coded AQI band and threshold alerts</li><li>Same zero-power image retention</li><li>Great for wall-mounted, public-facing deployments</li></ul></div>
+          <ul><li>Black, white, red and yellow pigments</li><li>Colour-coded values that stand out at a glance</li><li>Same zero-power image retention</li><li>Great for wall-mounted, public-facing deployments</li></ul></div>
       </div>
+    </div>
+    <div class="encl">
+      <figure class="reveal"><img src="assets/img/field-lawn.webp" alt="White OpenPEM" loading="lazy" width="960" height="1280"><figcaption><b>White</b>Textured matte PLA/PETG with orange side buttons.</figcaption></figure>
+      <figure class="reveal"><img src="assets/img/field-qutub.webp" alt="Black OpenPEM" loading="lazy" width="960" height="1280" style="object-position:center 70%"><figcaption><b>Black</b>Leather-grain finish that hides fingerprints and dust.</figcaption></figure>
+      <figure class="reveal"><img src="assets/img/desk-clear-colour.webp" alt="Translucent OpenPEM" loading="lazy" width="1050" height="1400" style="object-position:center 60%"><figcaption><b>Translucent</b>See-through shell that shows the electronics, great for teaching.</figcaption></figure>
     </div>
     <div class="grid g3 boards">
       <div class="card reveal"><span class="pill">ESP32-S3 · TOUCH / NON-TOUCH</span><h3>Waveshare ESP32-S3 e-paper</h3><p>The core platform, with BLE and WiFi, onboard microSD and Li-ion charging. The touch version adds swipe menus for dashboard, clock and settings.</p></div>
-      <div class="card reveal"><span class="pill">ESP32-C6 · WIFI 6</span><h3>Live web dashboard build</h3><p>Serves a live auto-refreshing page at <code>pem.local</code>, syncs the clock over NTP every hour and can send periodic email summaries.</p></div>
-      <div class="card reveal"><span class="pill">RP2350 · TOUCH</span><h3>RP2350 e-paper build</h3><p>An alternative microcontroller for the same enclosure and sensor family, for labs standardising on the Raspberry Pi silicon ecosystem.</p></div>
+      <div class="card reveal"><span class="pill">ESP32-C6 · WIFI 6</span><h3>Live web dashboard build</h3><p>Serves a live auto-refreshing page on your local network, syncs the clock over NTP every hour and can send periodic email summaries.</p></div>
+      <div class="card reveal"><span class="pill">RP2350 · TOUCH</span><h3>RP2350 e-paper build</h3><p>An alternative microcontroller board for the same enclosure and sensor family.</p></div>
     </div>
   </div>
 </section>
@@ -476,7 +522,7 @@ footer .logo{color:#fff}
         <div class="notch"></div>
         <div class="ph-top"><div class="r"><span><i class="dot"></i>Connected · PEM-SEN63C</span><span>🔋 86%</span></div><h5>Personal exposure</h5></div>
         <div class="ph-body">
-          <div class="aqcard" id="ph-aq"><div><small>PM2.5 · µg/m³</small><div class="big" id="ph-pm">42</div></div><div style="text-align:right"><small id="ph-cat">Moderate</small><br><small>updated <span id="ph-t">now</span></small></div></div>
+          <div class="aqcard" id="ph-aq"><div><small>PM2.5 · µg/m³</small><div class="big" id="ph-pm">42</div></div><div style="text-align:right"><small id="ph-cat">Moderate</small><br><small>updated now</small></div></div>
           <div class="mini"><div><b id="ph-co2">612</b><span>CO₂ ppm</span></div><div><b id="ph-tmp">24.6</b><span>Temp °C</span></div><div><b id="ph-rh">58</b><span>RH %</span></div></div>
           <div class="ph-map"><svg viewBox="0 0 280 150" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 40 L280 70 M0 110 L280 95 M60 0 L90 150 M190 0 L170 150" stroke="#fff" stroke-width="7" fill="none"/>
@@ -513,7 +559,7 @@ footer .logo{color:#fff}
       <p class="eyebrow reveal">Specifications</p>
       <h2 class="reveal">Built from proven, available parts.</h2>
       <p class="lead reveal">No custom PCBs, no proprietary cloud. Every part can be bought, printed or repaired, so you can reproduce, audit and extend a study.</p>
-      <div class="proto reveal"><img src="assets/img/prototype-photo.webp" alt="Photo of a working OpenPEM prototype showing PM2.5, CO2, temperature and humidity on its e-paper screen" loading="lazy"><p>A working prototype on the bench at IIT Delhi.</p></div>
+      <div class="proto reveal"><img src="assets/img/field-campus.webp" alt="White OpenPEM showing PM2.5 346 micrograms per cubic metre outdoors" loading="lazy" width="787" height="1400"><p>A working unit outdoors in Delhi.</p></div>
     </div>
     <div class="reveal">
       <table class="specs">
@@ -526,7 +572,7 @@ footer .logo{color:#fff}
         <tr><td>Location</td><td>Phone GPS over BLE, or onboard Quectel L89 GNSS</td></tr>
         <tr><td>Connectivity</td><td>Bluetooth LE, WiFi (live page, NTP, dashboard)</td></tr>
         <tr><td>Power</td><td>3.7 V Li-Po, 2500 mAh (standard) or 1000 mAh (compact), USB-C charging, low-battery auto-sleep</td></tr>
-        <tr><td>Enclosure</td><td>3D-printed PETG/PLA, two-part shell, 85 × 58 × 31 mm (standard)</td></tr>
+        <tr><td>Enclosure</td><td>3D-printed PETG/PLA, two-part shell, white / black / translucent, 85 × 58 × 31 mm (standard)</td></tr>
         <tr><td>Controls</td><td>PWR (on/off), BOOT (pages / rotate screen)</td></tr>
         <tr><td>Licence</td><td>Hardware &amp; docs CC BY-NC-SA 4.0; firmware &amp; apps PolyForm Noncommercial 1.0.0. Commercial use only with the author's approval.</td></tr>
       </table>
@@ -591,74 +637,72 @@ footer .logo{color:#fff}
 <div class="toast" id="toast"></div>
 
 <script>
+/* Screen layouts mirror the real PEM firmware UIs:
+   big rows = label + unit left, seven-segment value right; half row = two cells; footer text. */
 const SENSORS=[
  {id:'sps30', name:'PEM PM · SPS30', sensor:'SPS30', short:'PM only, with particle count', p:{pm:1,pn:1}, ok:true,
-  rows:[['PM1.0','ug','18'],['PM2.5','ug','42'],['PM4','ug','51'],['PM10','ug','63']]},
+  big:[['PM2.5','µg/m³','42'],['PM10','µg/m³','63']], half:[['PM1','18',''],['PM4','51','']], foot:['N:412/cm³','M:1s']},
  {id:'sen60', name:'PEM PM · SEN60', sensor:'SEN60', short:'PM only, compact SEN6x', p:{pm:1}, ok:false,
-  rows:[['PM1.0','ug','18'],['PM2.5','ug','42'],['PM4','ug','51'],['PM10','ug','63']]},
+  big:[['PM2.5','µg/m³','42'],['PM10','µg/m³','63']], half:[['PM1','18',''],['PM4','51','']], foot:['','M:1s']},
  {id:'sen62', name:'PEM PM+ · SEN62', sensor:'SEN62', short:'PM, temperature &amp; RH', p:{pm:1,th:1}, ok:false,
-  rows:[['PM2.5','ug','42'],['PM10','ug','63'],['TEMP','C','25'],['RH','%','58']]},
+  big:[['PM2.5','µg/m³','42'],['PM10','µg/m³','63']], half:[['T','25','°C'],['RH','58','%']], half2:[['PM1','18',''],['PM4','51','']]},
  {id:'scd30', name:'PEM CO₂ · SCD30', sensor:'SCD30', short:'NDIR CO₂, T &amp; RH', p:{th:1,co2:1}, ok:true,
-  rows:[['CO2','ppm','612','full'],['TEMP','C','25'],['RH','%','58']]},
+  big:[['CO₂','(ppm)','612']], half:[['T','25',''],['RH','58','']], foot:['','M:1s']},
  {id:'sen63c', name:'PEM PM+CO₂ · SEN63C', sensor:'SEN63C', short:'PM, CO₂, T &amp; RH', p:{pm:1,th:1,co2:1}, ok:true,
-  rows:[['PM2.5','ug','42'],['CO2','ppm','612'],['TEMP','C','25'],['RH','%','58']]},
+  big:[['PM2.5','(ug/m3)','42'],['CO₂','(ppm)','612']], half:[['T','25',''],['RH','58','']], foot:['GPS: PHONE','M:1s']},
  {id:'sen65', name:'PEM PM+Gas · SEN65', sensor:'SEN65', short:'PM, VOC, NOx, T &amp; RH', p:{pm:1,th:1,voc:1,nox:1}, ok:false,
-  rows:[['PM2.5','ug','42'],['VOC','idx','146','yel'],['TEMP','C','25'],['NOx','idx','1']]},
+  big:[['PM2.5','(ug/m3)','42'],['PM10','(ug/m3)','63']], half:[['T','25',''],['RH','58','']], foot:['VOC:87  NOx:1','M:1s']},
  {id:'sen66', name:'PEM Pro · SEN66', sensor:'SEN66', short:'PM, CO₂, VOC, NOx, T &amp; RH', p:{pm:1,th:1,co2:1,voc:1,nox:1}, ok:true,
-  rows:[['PM2.5','ug','42'],['CO2','ppm','612'],['VOC','idx','146','yel'],['NOx','idx','1'],['TEMP','C','25'],['RH','%','58']]},
+  big:[['PM2.5','(ug/m3)','42'],['CO₂','(ppm)','612']], half:[['T','25',''],['RH','58','']], foot:['VOC:87  NOx:1','M:1s']},
  {id:'sen68', name:'PEM HCHO · SEN68', sensor:'SEN68', short:'PM, VOC, NOx, HCHO, T &amp; RH', p:{pm:1,th:1,voc:1,nox:1,hcho:1}, ok:false,
-  rows:[['PM2.5','ug','42'],['HCHO','ppb','24'],['VOC','idx','146','yel'],['NOx','idx','1'],['TEMP','C','25'],['RH','%','58']]},
+  big:[['PM2.5','(ug/m3)','42'],['HCHO','(ppb)','24']], half:[['T','25',''],['RH','58','']], foot:['VOC:87  NOx:1','M:1s']},
  {id:'sen69c', name:'PEM Max · SEN69C', sensor:'SEN69C', short:'Everything: PM, CO₂, HCHO, VOC, NOx, T, RH', p:{pm:1,th:1,co2:1,voc:1,nox:1,hcho:1}, ok:false,
-  rows:[['PM2.5','ug','42'],['CO2','ppm','612'],['HCHO','ppb','24'],['VOC','idx','146','yel'],['TEMP','C','25'],['RH','%','58']]}
+  big:[['PM2.5','(ug/m3)','42'],['CO₂','(ppm)','612']], half:[['T','25',''],['RH','58','']], foot:['HCHO:24 VOC:87 NOx:1','']}
 ];
 const LABEL={pm:'PM1–PM10',pn:'Particle count',th:'T / RH',co2:'CO₂',voc:'VOC index',nox:'NOx index',hcho:'HCHO'};
 const state={sensor:'sen66',display:'bw',body:'white',gps:'phone',batt:'2500'};
-const TXT={display:{bw:'Black & white e-paper',color:'4-colour e-paper'},body:{white:'Arctic white',graphite:'Graphite'},gps:{phone:'Phone GPS over BLE',l89:'Onboard L89 GPS',none:'No location'},batt:{'2500':'2500 mAh (standard)','1000':'1000 mAh (compact)'}};
+const TXT={display:{bw:'Black & white e-paper',color:'4-colour e-paper'},body:{white:'White',black:'Black',clear:'Translucent'},gps:{phone:'Phone GPS over BLE',l89:'Onboard L89 GPS',none:'No location'},batt:{'2500':'2500 mAh (standard)','1000':'1000 mAh (compact)'}};
+const SEGS=[['#seg-display','display'],['#seg-body','body'],['#seg-gps','gps'],['#seg-batt','batt']];
 const $=s=>document.querySelector(s);
 const cur=()=>SENSORS.find(s=>s.id===state.sensor);
 
 function buildLists(){
   $('#sensor-list').innerHTML=SENSORS.map(s=>`<button class="sopt" data-id="${s.id}"><div class="t">${s.name.split(' · ')[0]}<span>${s.sensor}</span></div><div class="d">${s.short}</div></button>`).join('');
   document.querySelectorAll('.sopt').forEach(b=>b.onclick=()=>{state.sensor=b.dataset.id;render(true)});
-  const cols=['pm','pn','th','co2','voc','voc2','hcho'];
   $('#matrix tbody').innerHTML=SENSORS.map(s=>{
-    const c=k=>{const key=k==='voc2'?'nox':k;return s.p[key]?'<td class="yes">●</td>':'<td class="no">–</td>'};
-    return `<tr data-id="${s.id}"><td><b>${s.name.split(' · ')[0]}</b></td><td>${s.sensor}</td>${['pm','pn','th','co2','voc','voc2','hcho'].map(c).join('')}<td><span class="st ${s.ok?'ok':'req'}" style="font:600 .7rem JetBrains Mono,monospace;padding:4px 8px;border-radius:99px">${s.ok?'Built & tested':'On request'}</span></td></tr>`}).join('');
+    const c=k=>s.p[k]?'<td class="yes">●</td>':'<td class="no">–</td>';
+    return `<tr data-id="${s.id}"><td><b>${s.name.split(' · ')[0]}</b></td><td>${s.sensor}</td>${['pm','pn','th','co2','voc','nox','hcho'].map(c).join('')}<td><span class="st ${s.ok?'ok':'req'}" style="font:600 .7rem JetBrains Mono,monospace;padding:4px 8px;border-radius:99px">${s.ok?'Built &amp; tested':'On request'}</span></td></tr>`}).join('');
   document.querySelectorAll('#matrix tbody tr').forEach(r=>r.onclick=()=>{state.sensor=r.dataset.id;render(true);document.getElementById('variants').scrollIntoView({behavior:'smooth'})});
   $('#f-sensor').innerHTML=SENSORS.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
   $('#f-sensor').onchange=e=>{state.sensor=e.target.value;render(true)};
-  [['#seg-display','display'],['#seg-body','body'],['#seg-gps','gps'],['#seg-batt','batt']].forEach(([sel,key])=>{
-    document.querySelectorAll(sel+' button').forEach(b=>b.onclick=()=>{state[key]=b.dataset.v;render(key==='display')});
-  });
+  SEGS.forEach(([sel,key])=>document.querySelectorAll(sel+' button').forEach(b=>b.onclick=()=>{state[key]=b.dataset.v;render(key==='display')}));
 }
 function screenHTML(s){
   const color=state.display==='color';
   const now=new Date();const mon=now.toLocaleString('en',{month:'short'}).toUpperCase();
-  const hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0');
-  const dense=s.rows.length>4;
-  const cells=s.rows.map(([l,u,v,f])=>{
-    let cls='cell'+(f==='full'?' full':'')+(color&&f==='yel'?' yel':'');
-    let vc='v'+(color&&(l==='PM2.5'||l==='PM10')?' red':'');
-    return `<div class="${cls}"><div class="lb"><span>${l}</span><span>${u}</span></div><div class="${vc}">${v}</div></div>`}).join('');
-  const foot=color?`<div class="scr-f"><div class="aqi"><i style="background:#f4f4ee"></i><i style="background:#ecba14"></i><i style="background:#c42824"></i><i style="background:#1c1c1e"></i></div></div>`
-    :`<div class="scr-f">${state.gps==='none'?'LOG: SD  1s':state.gps==='l89'?'SAT: 09 | 28.545, 77.192':'GPS: PHONE | 28.545, 77.192'}</div>`;
-  return `<div class="scr-h"><span>${mon} ${now.getDate()}</span><span>${hh}:${mm}</span><span>86%</span></div><div class="scr-b ${dense?'dense':''}" style="grid-template-rows:repeat(${Math.ceil(s.rows.filter(r=>r[3]!=='full').length/2)+(s.rows.some(r=>r[3]==='full')?1:0)},1fr)">${cells}</div>${foot}`;
+  const hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0'),dd=String(now.getDate()).padStart(2,'0');
+  let i=0; const cls=()=>color?(i++%2===0?'red':'yel'):'';
+  const big=s.big.map(([l,u,v])=>`<div class="s-big"><div class="lb"><b>${l}</b><small>${u}</small></div><div class="v ${cls()}">${v}</div></div>`).join('');
+  const row=r=>r?`<div class="s-row">${r.map(([l,v,u])=>`<div><span class="lb">${l}</span><span><span class="v ${cls()}">${v}</span>${u?`<span class="u">${u}</span>`:''}</span></div>`).join('')}</div>`:'';
+  let foot=s.foot?[...s.foot]:null;
+  if(foot&&foot[0].startsWith('GPS')) foot[0]=state.gps==='none'?'LOG: SD':state.gps==='l89'?'SAT: 09':'GPS: PHONE';
+  const f=foot?`<div class="s-f"><span>${foot[0]}</span><span>${foot[1]}</span></div><div class="s-dots">●○○</div>`:'';
+  return `<div class="s-h"><span>${mon} ${dd}&nbsp; ${hh}:${mm}</span><span>86%</span></div>${big}${row(s.half)}${row(s.half2)}${f}`;
 }
 function render(flash){
-  const s=cur();
-  const scr=$('#screen');
+  const s=cur(), scr=$('#screen');
   scr.className='screen'+(state.display==='color'?' color':'');
   scr.innerHTML=screenHTML(s);
-  scr.querySelector('.scr-b').classList.toggle('dense',s.rows.length>4);
   if(flash){void scr.offsetWidth;scr.classList.add('refresh')}
-  $('#dev-graphite').style.opacity=state.body==='graphite'?1:0;
-  $('#dev-white').style.opacity=state.body==='graphite'?0:1;
+  $('#dev-black').style.opacity=state.body==='black'?1:0;
+  $('#dev-white').style.opacity=state.body==='black'?0:1;
+  $('#v-note').style.display=state.body==='clear'?'block':'none';
   $('#v-name').textContent=s.name;
   const st=$('#v-status');st.textContent=s.ok?'Built & tested':'On request';st.className='st '+(s.ok?'ok':'req');
-  $('#v-chips').innerHTML=Object.keys(s.p).map(k=>`<span class="chip">${LABEL[k]}</span>`).join('')+`<span class="chip">${TXT.display[state.display]}</span><span class="chip">${TXT.gps[state.gps]}</span>`;
+  $('#v-chips').innerHTML=Object.keys(s.p).map(k=>`<span class="chip">${LABEL[k]}</span>`).join('')+`<span class="chip">${TXT.display[state.display]}</span><span class="chip">${TXT.body[state.body]}</span><span class="chip">${TXT.gps[state.gps]}</span>`;
   document.querySelectorAll('.sopt').forEach(b=>b.classList.toggle('on',b.dataset.id===state.sensor));
   document.querySelectorAll('#matrix tbody tr').forEach(r=>r.classList.toggle('on',r.dataset.id===state.sensor));
-  [['#seg-display','display'],['#seg-body','body'],['#seg-gps','gps'],['#seg-batt','batt']].forEach(([sel,key])=>document.querySelectorAll(sel+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===state[key])));
+  SEGS.forEach(([sel,key])=>document.querySelectorAll(sel+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===state[key])));
   $('#f-sensor').value=state.sensor;
   $('#sum').innerHTML=[['Variant',s.name],['Measures',Object.keys(s.p).map(k=>LABEL[k]).join(', ')],['Display',TXT.display[state.display]],['Enclosure',TXT.body[state.body]],['Location',TXT.gps[state.gps]],['Battery',TXT.batt[state.batt]],['Status',s.ok?'Built & tested':'Built on request']].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
 }
@@ -707,22 +751,17 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');se
   setInterval(()=>{
     step=(step+1)%120;const f=step/119;
     const target=30+90*Math.exp(-Math.pow((f-0.62)/0.16,2));
-    pm+= (target-pm)*0.35+(Math.random()-.5)*4; pm=Math.max(5,pm);
+    pm+=(target-pm)*0.35+(Math.random()-.5)*4; pm=Math.max(5,pm);
     co2+=(Math.random()-.5)*10; t+=(Math.random()-.5)*.08; rh+=(Math.random()-.5)*.4; sec=(sec+1)%60;
     const [c,col]=cat(pm);
-    document.getElementById('ph-pm').textContent=Math.round(pm);
-    document.getElementById('ph-cat').textContent=c;
-    document.getElementById('ph-aq').style.background=col;
-    document.getElementById('ph-co2').textContent=Math.round(co2);
-    document.getElementById('ph-tmp').textContent=t.toFixed(1);
-    document.getElementById('ph-rh').textContent=Math.round(rh);
-    document.getElementById('ph-sec').textContent=String(sec).padStart(2,'0');
+    $('#ph-pm').textContent=Math.round(pm); $('#ph-cat').textContent=c; $('#ph-aq').style.background=col;
+    $('#ph-co2').textContent=Math.round(co2); $('#ph-tmp').textContent=t.toFixed(1); $('#ph-rh').textContent=Math.round(rh);
+    $('#ph-sec').textContent=String(sec).padStart(2,'0');
     trail.style.strokeDashoffset=L*(1-f);
     const p=trail.getPointAtLength(L*f);me.setAttribute('cx',p.x);me.setAttribute('cy',p.y);
   },1000);
 })();
 
-/* reveal on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>document.getElementById('menu').classList.remove('open'));
