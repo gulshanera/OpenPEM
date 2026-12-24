@@ -7,12 +7,12 @@
 <meta name="description" content="OpenPEM is a family of three open-source personal exposure monitors with sunlight-readable e-paper: the Clip (Vyoman V1.4), the SEN6x Handheld and the SCD30 CO₂ edition. Designed and built at IIT Delhi.">
 <meta property="og:title" content="OpenPEM | Open-source personal exposure monitors">
 <meta property="og:description" content="Three e-paper air-quality monitors you can carry, clip on or mount on a wall. Designed and built at IIT Delhi.">
-<meta property="og:image" content="https://openpem.com/assets/img/og.jpg">
+<meta property="og:image" content="https://openpem.com/assets/img/og-v3.jpg">
 <meta property="og:url" content="https://openpem.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://openpem.com/">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/img/hero-trio.webp" imagesrcset="assets/img/hero-trio-sm.webp 1200w, assets/img/hero-trio.webp 2400w" imagesizes="(min-width:1760px) 1760px, 100vw">
+<link rel="preload" as="image" href="assets/img/hero-trio-v3.webp" imagesrcset="assets/img/hero-trio-v3-sm.webp 1200w, assets/img/hero-trio-v3.webp 2400w" imagesizes="(min-width:1760px) 1760px, 100vw">
 <style>
 :root{
   --red:#8C1515; --red-tint:rgba(140,21,21,.07);
@@ -92,8 +92,9 @@ nav a:hover{color:var(--red);text-decoration:none}
 .p-grid{display:grid;grid-template-columns:7fr 5fr;gap:var(--g2);align-items:start}
 .p-grid>*,.buy-grid>*,.mapband>*{min-width:0}
 .viewer .stage{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--stage)}
-.viewer .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
-.viewer .stage img.on{opacity:1}
+.viewer .stage img,.viewer .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.viewer .stage img.on,.viewer .stage video.on{opacity:1}
+.vid{position:absolute;right:14px;bottom:14px;z-index:2;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font:inherit;font-size:.8rem;font-weight:600;padding:6px 14px;cursor:pointer}
 .controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 16px;margin-top:16px;min-height:36px}
 .tabs{display:flex;flex-shrink:0;gap:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;background:var(--alt);border-radius:999px;padding:4px}
 .tabs button{white-space:nowrap;border:0;background:none;font:inherit;font-size:.84rem;font-weight:500;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer}
@@ -102,7 +103,7 @@ nav a:hover{color:var(--red);text-decoration:none}
 .sw button{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.18);cursor:pointer;padding:0}
 .sw button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
 .sw-name{font-size:.82rem;color:var(--muted);min-width:120px;margin-left:4px;white-space:nowrap}
-.sw.hide{visibility:hidden}
+.sw.hide{display:none}
 .p-aside p{color:var(--text)}
 .spec{margin:28px 0 0;border-top:1px solid var(--line)}
 .spec div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.92rem}
@@ -212,7 +213,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .controls{flex-direction:column;align-items:flex-start}
   .sw-name{text-align:left}
   .spec div{grid-template-columns:96px 1fr}
+  .tabs button{padding:6px 10px;font-size:.8rem}
 }
+@media (max-width:380px){.tabs button{padding:6px 8px;font-size:.76rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -250,7 +253,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     </div>
   </div>
   <div class="hero-stage">
-    <img src="assets/img/hero-trio.webp" srcset="assets/img/hero-trio-sm.webp 1200w, assets/img/hero-trio.webp 2400w" sizes="(min-width:1760px) 1760px, 100vw" width="2400" height="943" alt="The three OpenPEM versions side by side: the charcoal CO₂ edition with a perforated grille, the white Vyoman V1.4 Clip with an orange latch, and the charcoal SEN6x Handheld, each showing live readings on e-paper">
+    <img src="assets/img/hero-trio-v3.webp" srcset="assets/img/hero-trio-v3-sm.webp 1200w, assets/img/hero-trio-v3.webp 2400w" sizes="(min-width:1760px) 1760px, 100vw" width="2400" height="943" alt="The three OpenPEM versions side by side: the charcoal CO₂ edition with a perforated grille, the white Vyoman V1.4 Clip with an orange latch, and the charcoal SEN6x Handheld, each showing live readings on e-paper">
   </div>
   <div class="hero-names" aria-label="Versions shown">
     <a href="#co2">CO₂ edition<span>NDIR CO₂, SCD30</span></a>
@@ -322,8 +325,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       </div>
     </div>
     <div class="strip">
+      <figure><img src="assets/img/v/clip_bag_strap_charcoal_orange.webp" alt="Charcoal Clip clipped to the webbing on a padded backpack shoulder strap" width="1800" height="1350" loading="lazy"><figcaption>Clipped to a backpack strap</figcaption></figure>
       <figure><img src="assets/img/v/clip_wall_mounted_charcoal_orange_white_orange.webp" alt="Two Clip monitors, charcoal and white, mounted on a plaster wall" width="1800" height="1125" loading="lazy"><figcaption>Wall-mounted pair</figcaption></figure>
-      <figure><img src="assets/img/v/clip_desk_charcoal_orange.webp" alt="Charcoal Clip standing on a walnut desk" width="1800" height="1125" loading="lazy"><figcaption>On a walnut desk</figcaption></figure>
       <figure><img src="assets/img/v/clip_detail_side_charcoal_orange.webp" alt="Side of the charcoal Clip showing the orange latch and buttons" width="1800" height="1350" loading="lazy"><figcaption>Latch, keys and side inlet</figcaption></figure>
     </div>
   </div>
@@ -457,7 +460,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     </div>
     <div class="cols3">
       <div><span class="n">01</span><h3>E-paper that stays on</h3><p>The 1.54-inch panel holds its image with no power and stays legible in direct Delhi sun.</p></div>
-      <div><span class="n">02</span><h3>Honest timestamps</h3><p>A DS3231 real-time clock and microSD logging at one sample per second, written as plain CSV for Python, R or QGIS.</p></div>
+      <div><span class="n">02</span><h3>Accurate timestamps</h3><p>A DS3231 real-time clock and microSD logging at one sample per second, written as plain CSV for Python, R or QGIS.</p></div>
       <div><span class="n">03</span><h3>Open hardware and firmware</h3><p>Shells, wiring and firmware are open for research and personal use. Modify them and share what you learn.</p></div>
     </div>
   </div>
@@ -558,34 +561,41 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <script>
 const CW=[['charcoal_orange','Charcoal · orange','#2c2c2e'],['white_orange','Warm white · orange','#dedbd4'],['teal_coral','Teal · coral','#3f8d7f'],['mustard_char','Mustard · charcoal','#cf9a2c'],['coral_cream','Coral · cream','#d6705e'],['navy_orange','Gloss navy · orange','#1f386a']];
 const NAME={clip:'Clip',eink:'Handheld',scd30:'CO₂ edition'};
-const VIEWS=[['cw','Colourways'],['screen','Screen'],['display','Close-up'],['studio','Studio']];
+const VIEWS=[['anim','Animation'],['cw','Colourways'],['screen','Screen'],['display','Close-up']];
+const VID={clip:'pem_clip',eink:'pem_eink_ds3231',scd30:'pem_scd30'};
+const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function src(p,v,c){
   if(v==='cw')return `assets/img/v/${p}_hero_${c}.webp`;
   if(v==='screen')return `assets/img/v/${p}_front_display_white_orange.webp`;
   if(v==='display')return `assets/img/v/${p}_detail_display_charcoal_orange.webp`;
   return `assets/img/v/${p}_dark_charcoal_orange.webp`;
 }
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&v.classList.contains('on')&&!RM&&!v.dataset.paused)v.play().catch(()=>{});else v.pause()}),{threshold:.35});
 function alt(p,v,c){
   const n=NAME[p];
   if(v==='cw')return `${n} in ${CW.find(x=>x[0]===c)[1]}`;
   if(v==='screen')return `${n} in warm white, screen-forward view`;
   if(v==='display')return `${n} display close-up showing live readings`;
+  if(v==='anim')return `${n} exploded-view animation: the parts separate and come back together`;
   return `${n} in charcoal under dark studio light`;
 }
 document.querySelectorAll('.product').forEach(sec=>{
   const p=sec.dataset.p, stage=sec.querySelector('.stage'), tabs=sec.querySelector('.tabs'), sw=sec.querySelector('.sw');
-  const st={v:'cw',c:'charcoal_orange'};
+  const st={v:'anim',c:'charcoal_orange'};
   const cache={};
   function show(){
     const key=st.v==='cw'?st.v+st.c:st.v;
     let img=cache[key];
-    if(!img){img=new Image();img.width=1800;img.height=1350;img.decoding='async';img.src=src(p,st.v,st.c);img.alt=alt(p,st.v,st.c);img.loading=Object.keys(cache).length?'eager':'lazy';stage.appendChild(img);cache[key]=img;}
-    stage.querySelectorAll('img').forEach(i=>i.classList.toggle('on',i===img));
+    if(!img&&st.v==='anim'){img=document.createElement('video');img.muted=true;img.loop=true;img.playsInline=true;img.setAttribute('playsinline','');img.preload='metadata';img.poster=`assets/img/v/${VID[p]}_poster.webp`;img.src=`assets/video/${VID[p]}_explode_loop.mp4`;img.setAttribute('aria-label',alt(p,'anim'));img.width=960;img.height=720;stage.appendChild(img);io.observe(img);cache[key]=img;
+      const b=document.createElement('button');b.type='button';b.className='vid';b.textContent=RM?'Play':'Pause';b.onclick=()=>{if(img.paused){delete img.dataset.paused;img.play();b.textContent='Pause'}else{img.dataset.paused=1;img.pause();b.textContent='Play'}};stage.appendChild(b);img._btn=b;}
+    if(!img){img=new Image();img.width=1800;img.height=1350;img.decoding='async';img.src=src(p,st.v,st.c);img.alt=alt(p,st.v,st.c);stage.appendChild(img);cache[key]=img;}
+    stage.querySelectorAll('img,video').forEach(i=>{const on=i===img;i.classList.toggle('on',on);if(i.tagName==='VIDEO'){if(on&&!RM&&!i.dataset.paused)i.play().catch(()=>{});if(!on)i.pause();if(i._btn)i._btn.hidden=!on}});
     sw.classList.toggle('hide',st.v!=='cw');
     tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===st.v));
     sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.c));
     name.textContent=CW.find(x=>x[0]===st.c)[1];
   }
+  sec._show=show;
   VIEWS.forEach(([v,l])=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.v=v;b.textContent=l;b.onclick=()=>{st.v=v;show()};tabs.appendChild(b)});
   CW.forEach(([c,l,hex])=>{const b=document.createElement('button');b.type='button';b.dataset.c=c;b.title=l;b.setAttribute('aria-label',l);b.style.background=hex;b.onclick=()=>{st.c=c;st.v='cw';show()};sw.appendChild(b)});
   const name=document.createElement('span');name.className='sw-name';sw.appendChild(name);
