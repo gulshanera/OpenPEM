@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://openpem.com/">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/img/hero-trio.webp" imagesrcset="assets/img/hero-trio-sm.webp 1200w, assets/img/hero-trio.webp 2400w" imagesizes="100vw">
+<link rel="preload" as="image" href="assets/img/hero-trio.webp" imagesrcset="assets/img/hero-trio-sm.webp 1200w, assets/img/hero-trio.webp 2400w" imagesizes="(min-width:1760px) 1760px, 100vw">
 <style>
 :root{
   --red:#8C1515; --red-tint:rgba(140,21,21,.07);
@@ -61,9 +61,9 @@ nav a:hover{color:var(--red);text-decoration:none}
 .hero{padding:88px 0 0;text-align:center}
 .hero .lead{margin:20px auto 0;max-width:600px}
 .hero .ctas{display:flex;gap:12px;justify-content:center;margin-top:32px}
-.hero-stage{margin-top:56px;background:#d1d2d2}
-.hero-stage img{width:100%;max-width:2400px;margin:0 auto}
-.hero-names{display:grid;grid-template-columns:repeat(3,1fr);max-width:var(--w);margin:0 auto;padding:0 var(--g);transform:translateY(-100%);position:relative}
+.hero-stage{margin-top:56px;background:linear-gradient(#bebebe,#d1d1d2)}
+.hero-stage img{width:100%;max-width:1760px;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.hero-names{display:grid;grid-template-columns:38fr 24fr 38fr;max-width:1760px;margin:0 auto;padding:0;transform:translateY(-100%);position:relative}
 .hero-names a{display:block;text-align:center;padding:0 0 28px;color:var(--ink);font-weight:600;font-size:.95rem}
 .hero-names span{display:block;color:var(--muted);font-weight:400;font-size:.85rem}
 .hero-names a:hover{text-decoration:none;color:var(--red)}
@@ -198,7 +198,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .facts .wrap{grid-template-columns:1fr 1fr}
   .fact:nth-child(3){padding-left:0;border-left:0}
   .fact:nth-child(n+3){border-top:1px solid var(--line)}
-  .hero-names{transform:none;padding-top:16px}
+  .hero-names{transform:none;padding:16px 8px 0;grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:620px){
   .family,.strip,.lineups,.apps,.cols3,.row{grid-template-columns:1fr}
@@ -250,7 +250,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     </div>
   </div>
   <div class="hero-stage">
-    <img src="assets/img/hero-trio.webp" srcset="assets/img/hero-trio-sm.webp 1200w, assets/img/hero-trio.webp 2400w" sizes="100vw" width="2400" height="943" alt="The three OpenPEM versions side by side: the charcoal CO₂ edition with a perforated grille, the white Vyoman V1.4 Clip with an orange latch, and the charcoal SEN6x Handheld, each showing live readings on e-paper">
+    <img src="assets/img/hero-trio.webp" srcset="assets/img/hero-trio-sm.webp 1200w, assets/img/hero-trio.webp 2400w" sizes="(min-width:1760px) 1760px, 100vw" width="2400" height="943" alt="The three OpenPEM versions side by side: the charcoal CO₂ edition with a perforated grille, the white Vyoman V1.4 Clip with an orange latch, and the charcoal SEN6x Handheld, each showing live readings on e-paper">
   </div>
   <div class="hero-names" aria-label="Versions shown">
     <a href="#co2">CO₂ edition<span>NDIR CO₂, SCD30</span></a>
