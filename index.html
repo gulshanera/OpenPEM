@@ -160,6 +160,15 @@ figcaption{font-size:.85rem;color:var(--muted);margin-top:10px}
 .apps h3{margin:8px 0 8px;font-size:1.05rem}
 .apps p{color:var(--muted);font-size:.93rem}
 
+/* team */
+.team{display:grid;grid-template-columns:1fr 1fr;gap:var(--g2)}
+.person{display:grid;grid-template-columns:200px 1fr;gap:var(--g);align-items:start}
+.person img{width:200px;height:200px;object-fit:cover;border-radius:var(--r);background:var(--stage)}
+.person h3{font-size:1.25rem}
+.person .role{display:block;margin-top:4px;color:var(--muted);font-size:.9rem}
+.person p{margin-top:14px;font-size:.95rem}
+.person a.site{display:inline-block;margin-top:14px;font-weight:600;font-size:.9rem}
+
 /* enquire */
 .buy-grid{display:grid;grid-template-columns:7fr 5fr;gap:var(--g2);align-items:start}
 .form{display:grid;gap:16px}
@@ -196,6 +205,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .gal{grid-template-columns:repeat(3,1fr)}
   .gal figure:nth-child(n+4){display:none}
   .apps,.cols3{grid-template-columns:1fr 1fr}
+  .team{grid-template-columns:1fr}
   .facts .wrap{grid-template-columns:1fr 1fr}
   .fact:nth-child(3){padding-left:0;border-left:0}
   .fact:nth-child(n+3){border-top:1px solid var(--line)}
@@ -203,6 +213,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 }
 @media (max-width:620px){
   .family,.strip,.lineups,.apps,.cols3,.row{grid-template-columns:1fr}
+  .person{grid-template-columns:112px 1fr;gap:16px}.person img{width:112px;height:112px}
   .family .fam:last-child,.strip figure:last-child,.lineups img:last-child{display:block}
   .gal{grid-template-columns:1fr 1fr}
   .gal figure:nth-child(n+4){display:block}
@@ -232,6 +243,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         <li><a href="#co2">CO₂</a></li>
         <li><a href="#compare">Compare</a></li>
         <li><a href="#field">In the field</a></li>
+        <li><a href="#team">Team</a></li>
         <li><a href="#enquire">Enquire</a></li>
       </ul>
     </nav>
@@ -509,8 +521,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   </div>
 </section>
 
+<!-- TEAM -->
+<section id="team" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Team</p>
+      <h2>The people behind OpenPEM.</h2>
+    </div>
+    <div class="team">
+      <article class="person">
+        <img src="assets/img/team-gulshan.webp" alt="Portrait of Gulshan Kumar" width="640" height="640" loading="lazy">
+        <div>
+          <h3>Dr. Gulshan Kumar</h3>
+          <span class="role">Principal Project Scientist, Department of Electrical Engineering, IIT Delhi</span>
+          <p>Product designer and engineering researcher. Gulshan designs the OpenPEM enclosures, electronics and firmware. His PhD in the Department of Design at IIT Delhi assessed how low-cost PM sensors perform under different exposure and weather conditions.</p>
+          <a class="site" href="https://gulshanera.in" target="_blank" rel="noopener">gulshanera.in →</a>
+        </div>
+      </article>
+      <article class="person">
+        <img src="assets/img/team-prasannaa.webp" alt="Portrait of Prasannaa Kumar D" width="640" height="640" loading="lazy">
+        <div>
+          <h3>Prasannaa Kumar D</h3>
+          <span class="role">Research scholar, IIT Delhi</span>
+          <p>Prasannaa, or PK, works on air-quality monitoring: understanding aerosols and building practical techniques and instruments to measure them. His work spans embedded systems, sensors and wireless systems.</p>
+          <a class="site" href="https://prasannaa.in" target="_blank" rel="noopener">prasannaa.in →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ENQUIRE -->
-<section id="enquire" class="alt">
+<section id="enquire">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Enquire</p>
@@ -543,7 +585,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         <a href="mailto:gulshanera@gmail.com?subject=OpenPEM%20enquiry">gulshanera@gmail.com <span>Email</span></a>
         <a href="https://gulshanera.in" target="_blank" rel="noopener">gulshanera.in <span>About the designer</span></a>
         <a href="https://gulshanera.in/design.html" target="_blank" rel="noopener">Product design portfolio <span>More work</span></a>
-        <p>OpenPEM is designed and built by Dr. Gulshan Kumar at IIT Delhi. The design is free to copy and modify for research and personal use; commercial use needs prior approval.</p>
+        <p>OpenPEM is designed and built at IIT Delhi. The design is free to copy and modify for research and personal use; commercial use needs prior approval.</p>
       </div>
     </div>
   </div>
